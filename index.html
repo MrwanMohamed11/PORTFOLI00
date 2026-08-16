@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  HOW TO CUSTOMIZE THIS FILE
+  ============================================================
+  1. Search "Marwan Mohamed Fathy" to update the name anywhere.
+  2. Each <section> holds one part of the file — edit the text
+     directly inside it.
+  3. The photo is loaded from "marwan-photo.jpg" — keep that file
+     in the same folder as this HTML file, or swap the filename.
+  4. Colors live in the :root block at the top of <style> below.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marwan Mohamed Fathy — Student File</title>
+<meta name="description" content="Marwan Mohamed Fathy — Grade 11 Student File & Portfolio. Leadership, programming, AI and public speaking, on the path to a Faculty of Dentistry.">
+<meta property="og:title" content="Marwan Mohamed Fathy — Student File">
+<meta property="og:description" content="Grade 11 Student from Giza | Leadership, Programming & AI Focus, on the path to Dentistry.">
+<meta property="og:image" content="marwan-photo.jpg">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10141A;
+  --ink-raised:#171C22;
+  --ink-raised-2:#1D232B;
+  --paper:#F2EDE0;
+  --paper-2:#EAE3D0;
+  --paper-line:#D9D0B8;
+  --ink-text:#1C1B16;
+  --text:#E7E4DA;
+  --muted:#8B9299;
+  --blue:#5E93B3;
+  --blue-dim:#3E6E8E;
+  --rust:#BB5236;
+  --line:rgba(231,228,218,0.14);
+  --shadow:0 30px 70px rgba(0,0,0,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+::selection{background:var(--rust); color:var(--paper);}
+::-webkit-scrollbar{width:9px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--blue-dim); border-radius:0;}
+
+/* grain texture overlay */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:2000; pointer-events:none;
+  opacity:0.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+
+.serif{font-family:'Fraunces', serif;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+
+.tag-label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11.5px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--blue);
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:20px;
+}
+.tag-label::before{content:"§"; color:var(--rust); font-size:14px;}
+
+.wrap{max-width:1180px; margin:0 auto; padding:0 48px;}
+section{position:relative; padding:150px 0; border-bottom:1px solid var(--line);}
+h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; line-height:1.02;}
+
+/* ===== case number top strip ===== */
+#casebar{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:rgba(16,20,26,0.88); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.casebar-inner{
+  max-width:1180px; margin:0 auto; padding:16px 48px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.case-id{font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:1.5px; color:var(--muted);}
+.case-id b{color:var(--text);}
+.case-nav{display:flex; gap:30px; list-style:none;}
+.case-nav a{color:var(--muted); text-decoration:none; font-family:'IBM Plex Mono'; font-size:11.5px; letter-spacing:1.5px; text-transform:uppercase; transition:color .25s;}
+.case-nav a:hover{color:var(--blue);}
+.burger{display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:1200;}
+.burger span{width:22px; height:1.5px; background:var(--text);}
+
+/* ===== progress rule ===== */
+#progress{position:fixed; top:0; left:0; height:2px; width:0%; background:var(--rust); z-index:1999;}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh; display:flex; align-items:center; padding-top:130px; border-bottom:1px solid var(--line);}
+.hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:70px; align-items:center;}
+.file-number{
+  font-family:'Fraunces', serif; font-style:italic; font-weight:300;
+  font-size:clamp(90px,11vw,150px); color:var(--ink-raised-2);
+  position:absolute; top:-10px; left:-6px; z-index:0; line-height:1; user-select:none;
+}
+.hero-copy{position:relative; z-index:2;}
+.hero h1{
+  font-size:clamp(42px,5.6vw,72px); font-weight:600; letter-spacing:-0.5px; margin-bottom:26px;
+}
+.hero h1 em{font-style:italic; font-weight:400; color:var(--blue);}
+.hero .lede{
+  font-size:18px; line-height:1.75; color:var(--muted); max-width:520px; margin-bottom:20px;
+  border-left:2px solid var(--rust); padding-left:18px;
+}
+.stamp-row{display:flex; gap:14px; align-items:center; margin-top:38px; flex-wrap:wrap;}
+.btn{
+  font-family:'IBM Plex Mono'; font-weight:500; font-size:12.5px; letter-spacing:1px; text-transform:uppercase;
+  padding:15px 26px; border:1px solid var(--line); background:transparent; color:var(--text);
+  cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+  transition:all .3s ease; border-radius:2px;
+}
+.btn-solid{background:var(--blue-dim); border-color:var(--blue-dim); color:var(--paper);}
+.btn-solid:hover{background:var(--blue); border-color:var(--blue); transform:translateY(-2px);}
+.btn:hover{border-color:var(--blue); color:var(--blue); transform:translateY(-2px);}
+.btn-li{background:#0A66C2; border-color:#0A66C2; color:#fff;}
+.btn-li:hover{background:#0b76dd; border-color:#0b76dd;}
+
+/* ===== ID photo card ===== */
+.id-stage{position:relative; display:flex; justify-content:center; align-items:center;}
+.id-card{
+  position:relative; z-index:3;
+  background:var(--paper);
+  padding:16px 16px 60px;
+  width:clamp(230px,26vw,290px);
+  box-shadow:var(--shadow);
+  transform:rotate(-3deg);
+  border:1px solid var(--paper-line);
+}
+.id-card .photo-frame{
+  width:100%; aspect-ratio:4/5; overflow:hidden; background:var(--ink-raised);
+  filter:saturate(0.92) contrast(1.03);
+  display:flex; align-items:flex-end; justify-content:center;
+}
+.id-card img{width:100%; height:100%; object-fit:contain; object-position:bottom; display:block;}
+.id-caption{
+  font-family:'IBM Plex Mono'; font-size:10.5px; letter-spacing:1px; color:var(--ink-text);
+  text-align:center; margin-top:14px; text-transform:uppercase;
+}
+.seal{
+  position:absolute; z-index:4; top:-18px; right:-26px;
+  width:96px; height:96px; border-radius:50%;
+  background:var(--rust); color:var(--paper);
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:'IBM Plex Mono'; font-size:9.5px; letter-spacing:1px; text-transform:uppercase;
+  transform:rotate(12deg);
+  box-shadow:0 10px 24px rgba(0,0,0,0.4);
+  border:2px dashed rgba(242,237,224,0.55);
+}
+.pin{
+  position:absolute; z-index:5; width:14px; height:14px; border-radius:50%;
+  background:var(--blue); top:8px; left:50%; transform:translateX(-50%);
+  box-shadow:0 3px 6px rgba(0,0,0,0.4);
+}
+
+/* ===== vitals ticker ===== */
+.vitals{
+  background:var(--ink-raised); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  overflow:hidden; padding:14px 0; position:relative;
+}
+.vitals-track{display:inline-flex; white-space:nowrap; animation:ticker 30s linear infinite;}
+.vitals-track span{
+  font-family:'IBM Plex Mono'; font-size:13px; letter-spacing:1px; color:var(--muted);
+  padding:0 30px; display:inline-flex; align-items:center; gap:10px; border-right:1px solid var(--line);
+}
+.vitals-track b{color:var(--blue); font-weight:600;}
+.vitals-track .pulse{color:var(--rust);}
+@keyframes ticker{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+/* ===== reveal ===== */
+.reveal{opacity:0; transform:translateY(34px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+.rd1.in-view{transition-delay:.08s;} .rd2.in-view{transition-delay:.16s;} .rd3.in-view{transition-delay:.24s;} .rd4.in-view{transition-delay:.32s;}
+
+.sec-head{display:grid; grid-template-columns:80px 1fr; gap:24px; margin-bottom:64px; align-items:start;}
+.sec-head .num{font-family:'Fraunces'; font-style:italic; font-weight:300; font-size:52px; color:var(--blue-dim);}
+.sec-head h2{font-size:clamp(30px,3.6vw,44px); margin-bottom:14px;}
+.sec-head p{color:var(--muted); font-size:15.5px; max-width:560px; line-height:1.7;}
+
+/* ===== ABOUT — ruled paper note ===== */
+#about{background:var(--ink-raised);}
+.about-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:60px;}
+.note-sheet{
+  background:
+    repeating-linear-gradient(var(--paper) 0px, var(--paper) 33px, var(--paper-line) 34px);
+  color:var(--ink-text);
+  padding:36px 34px;
+  box-shadow:var(--shadow);
+  position:relative;
+  transform:rotate(0.6deg);
+}
+.note-sheet::before{
+  content:""; position:absolute; left:46px; top:0; bottom:0; width:1px; background:rgba(187,82,54,0.35);
+}
+.note-sheet p{font-size:15.5px; line-height:34px; padding-left:16px;}
+.note-sheet p b{font-weight:700;}
+.form-list{list-style:none; margin-top:8px;}
+.form-list li{
+  display:flex; justify-content:space-between; gap:12px;
+  font-family:'IBM Plex Mono'; font-size:13px; padding:11px 0;
+  border-bottom:1px dotted var(--line); color:var(--muted);
+}
+.form-list li span:first-child{color:var(--text); letter-spacing:0.5px;}
+.form-list li span:last-child{text-align:right;}
+.pull{
+  margin-top:30px; font-family:'Fraunces'; font-style:italic; font-weight:400;
+  font-size:22px; line-height:1.5; color:var(--paper);
+  border-left:2px solid var(--rust); padding-left:20px;
+}
+
+/* ===== FOCUS AREAS — specimen index ===== */
+.spec-list{display:flex; flex-direction:column;}
+.spec-item{
+  display:grid; grid-template-columns:70px 1fr; gap:26px;
+  padding:34px 0; border-top:1px solid var(--line);
+  align-items:start; position:relative;
+}
+.spec-item:last-child{border-bottom:1px solid var(--line);}
+.spec-item .sp-num{font-family:'IBM Plex Mono'; color:var(--blue-dim); font-size:13px; padding-top:6px;}
+.spec-item h3{font-size:22px; margin-bottom:8px; font-weight:600;}
+.spec-item p{color:var(--muted); font-size:14.5px; line-height:1.7; max-width:640px;}
+.spec-item:hover{background:var(--ink-raised);}
+.spec-item .sp-tag{
+  font-family:'IBM Plex Mono'; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--rust); position:absolute; right:0; top:34px;
+}
+
+/* ===== SKILLS — ruler gauges ===== */
+#skills{background:var(--ink-raised);}
+.gauge-row{margin-bottom:30px;}
+.gauge-top{display:flex; justify-content:space-between; font-family:'IBM Plex Mono'; font-size:12.5px; margin-bottom:10px; color:var(--muted);}
+.gauge-top b{color:var(--text); font-family:'Manrope'; font-weight:600; font-size:14px;}
+.gauge-track{
+  height:14px; position:relative; background:var(--ink);
+  background-image:repeating-linear-gradient(90deg, var(--line) 0, var(--line) 1px, transparent 1px, transparent 10%);
+  border:1px solid var(--line);
+}
+.gauge-fill{height:100%; width:0%; background:var(--blue-dim); transition:width 1.3s cubic-bezier(.2,.8,.2,1); position:relative;}
+.gauge-fill::after{content:""; position:absolute; right:0; top:0; bottom:0; width:2px; background:var(--rust);}
+
+.record-tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+.rt{
+  font-family:'IBM Plex Mono'; font-size:12px; padding:9px 14px; border:1px solid var(--line); color:var(--muted);
+  opacity:0; transform:translateY(8px); transition:all .5s ease;
+}
+.rt.in-view{opacity:1; transform:translateY(0);}
+.rt:hover{border-color:var(--blue); color:var(--blue);}
+
+/* ===== COURSES — index cards ===== */
+.course-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line);}
+.course-card{background:var(--ink); padding:34px 28px;}
+.course-card .cc-mark{font-family:'Fraunces'; font-style:italic; font-size:34px; color:var(--blue-dim); margin-bottom:16px;}
+.course-card h3{font-size:18px; margin-bottom:10px; font-weight:600;}
+.course-card p{color:var(--muted); font-size:14px; line-height:1.65;}
+
+/* ===== RECORD — exhibit timeline ===== */
+.exhibit-line{position:relative;}
+.exhibit-line::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:1px; background:var(--line);
+  transform:scaleX(0); transform-origin:left; transition:transform 1.4s ease;
+}
+.exhibit-line.in-view::before{transform:scaleX(1);}
+.ex-item{
+  display:grid; grid-template-columns:110px 1fr; gap:30px; padding:36px 0; border-bottom:1px solid var(--line);
+}
+.ex-tag{
+  font-family:'Fraunces'; font-style:italic; font-weight:600; font-size:30px; color:var(--rust);
+}
+.ex-year{font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--muted); display:block; margin-top:4px;}
+.ex-item h3{font-size:19px; margin-bottom:8px; font-weight:600;}
+.ex-item p{color:var(--muted); font-size:14.5px; line-height:1.7; max-width:600px;}
+
+/* ===== SERVICE — pinned index cards ===== */
+#service{background:var(--ink-raised);}
+.pin-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:26px;}
+.pin-card{
+  background:var(--paper); color:var(--ink-text); padding:28px 20px; text-align:center;
+  box-shadow:0 16px 34px rgba(0,0,0,0.35); position:relative;
+}
+.pin-card:nth-child(odd){transform:rotate(-1.6deg);}
+.pin-card:nth-child(even){transform:rotate(1.4deg);}
+.pin-card::before{
+  content:""; position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+  width:10px; height:10px; border-radius:50%; background:var(--rust); box-shadow:0 2px 4px rgba(0,0,0,0.4);
+}
+.pin-card .pc-num{font-family:'Fraunces'; font-weight:700; font-size:38px; margin-bottom:8px;}
+.pin-card p{font-family:'IBM Plex Mono'; font-size:11.5px; letter-spacing:0.4px; line-height:1.5;}
+.org-strip{margin-top:56px;}
+.org-strip h4{font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:18px;}
+
+/* ===== OBJECTIVES — memo directives ===== */
+.memo-list{display:flex; flex-direction:column; gap:0;}
+.memo-item{display:grid; grid-template-columns:100px 1fr; gap:30px; padding:38px 0; border-top:1px solid var(--line);}
+.memo-item:last-child{border-bottom:1px solid var(--line);}
+.memo-roman{font-family:'Fraunces'; font-style:italic; font-size:40px; color:var(--blue-dim);}
+.memo-item h3{font-size:19px; margin-bottom:10px; font-weight:600;}
+.memo-item p{color:var(--muted); font-size:15px; line-height:1.75; max-width:640px;}
+
+/* ===== CONTACT — intake form ===== */
+#contact{background:var(--ink-raised);}
+.intake{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+.field{margin-bottom:26px;}
+.field label{display:block; font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+.field input, .field textarea{
+  width:100%; background:transparent; border:none; border-bottom:1px dotted var(--line);
+  color:var(--text); font-family:'Manrope'; font-size:15px; padding:8px 0; outline:none;
+  transition:border-color .3s;
+}
+.field input:focus, .field textarea:focus{border-bottom-color:var(--blue);}
+.field textarea{resize:vertical; min-height:90px;}
+.contact-index{display:flex; flex-direction:column; gap:0;}
+.ci-row{display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px dotted var(--line); font-family:'IBM Plex Mono'; font-size:13px;}
+.ci-row span:first-child{color:var(--muted);}
+.ci-row a{color:var(--blue); text-decoration:none;}
+.ci-row a:hover{color:var(--blue-bright, var(--blue)); text-decoration:underline;}
+
+.submit-stamp{
+  position:absolute; left:calc(100% + 18px); top:50%;
+  transform:translateY(-50%) rotate(-14deg) scale(0.5);
+  font-family:'IBM Plex Mono'; font-weight:600; font-size:13px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--rust); border:2px solid var(--rust); padding:8px 16px; border-radius:3px;
+  opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+  white-space:nowrap;
+}
+.submit-stamp.show{opacity:1; transform:translateY(-50%) rotate(-14deg) scale(1);}
+@media (max-width:560px){
+  .submit-stamp{left:0; top:calc(100% + 14px); transform:rotate(-8deg) scale(0.5);}
+  .submit-stamp.show{transform:rotate(-8deg) scale(1);}
+}
+
+footer{padding:44px 0; text-align:center; font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase;}
+
+@media (max-width:900px){
+  .wrap{padding:0 26px;}
+  section{padding:100px 0;}
+  #casebar .case-nav{
+    position:fixed; top:0; right:0; height:100vh; width:72%; max-width:300px;
+    background:var(--ink-raised); flex-direction:column; justify-content:center; gap:26px; padding:40px;
+    transform:translateX(100%); transition:transform .4s ease; border-left:1px solid var(--line);
+  }
+  .case-nav.open{transform:translateX(0);}
+  .burger{display:flex;}
+  .hero-grid{grid-template-columns:1fr;}
+  .id-stage{order:-1; margin-bottom:20px;}
+  .about-grid{grid-template-columns:1fr;}
+  .spec-item{grid-template-columns:44px 1fr;}
+  .course-grid{grid-template-columns:1fr;}
+  .ex-item{grid-template-columns:70px 1fr;}
+  .pin-grid{grid-template-columns:repeat(2,1fr);}
+  .memo-item{grid-template-columns:60px 1fr;}
+  .intake{grid-template-columns:1fr;}
+  .sec-head{grid-template-columns:50px 1fr;}
+  .file-number{display:none;}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div id="casebar">
+  <div class="casebar-inner">
+    <div class="case-id">FILE NO. <b>MF—2026</b> · GRADE 11</div>
+    <ul class="case-nav" id="caseNav">
+      <li><a href="#about">01 Profile</a></li>
+      <li><a href="#focus">02 Focus</a></li>
+      <li><a href="#skills">03 Capability</a></li>
+      <li><a href="#courses">04 Certification</a></li>
+      <li><a href="#record">05 Record</a></li>
+      <li><a href="#service">06 Service</a></li>
+      <li><a href="#objectives">07 Objective</a></li>
+      <li><a href="#contact">08 Contact</a></li>
+    </ul>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="file-number">01</div>
+      <div class="tag-label reveal">Student File — El Saidia Secondary School</div>
+      <h1 class="reveal rd1">Marwan<br>Mohamed <em>Fathy</em></h1>
+      <p class="lede reveal rd2">Grade 11 student from Giza, building toward a Faculty of Dentistry — disciplined by science, sharpened by public speaking, and shaped by leading a scientific committee and volunteering across five organizations.</p>
+      <div class="stamp-row reveal rd3">
+        <a href="#focus" class="btn btn-solid">Open the file →</a>
+        <a href="https://www.linkedin.com/in/marwan-mohamed-fathy-6290943b3" target="_blank" rel="noopener" class="btn btn-li">LinkedIn</a>
+        <a href="#contact" class="btn">Contact</a>
+      </div>
+    </div>
+    <div class="id-stage reveal rd2">
+      <div class="pin"></div>
+      <div class="id-card">
+        <div class="photo-frame">
+          <img src="marwan-photo.jpg" alt="Marwan Mohamed Fathy">
+        </div>
+        <div class="id-caption">Exhibit — Subject Photo</div>
+      </div>
+      <div class="seal">Verified<br>Record</div>
+    </div>
+  </div>
+</section>
+
+<div class="vitals">
+  <div class="vitals-track">
+    <span><b>Grade 11</b> · El Saidia Secondary <span class="pulse">◆</span></span>
+    <span><b>5+</b> Organizations Volunteered <span class="pulse">◆</span></span>
+    <span><b>4</b> Competition Awards Since 2023 <span class="pulse">◆</span></span>
+    <span><b>Target:</b> Faculty of Dentistry <span class="pulse">◆</span></span>
+    <span><b>Grade 11</b> · El Saidia Secondary <span class="pulse">◆</span></span>
+    <span><b>5+</b> Organizations Volunteered <span class="pulse">◆</span></span>
+    <span><b>4</b> Competition Awards Since 2023 <span class="pulse">◆</span></span>
+    <span><b>Target:</b> Faculty of Dentistry <span class="pulse">◆</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">01</div>
+      <div>
+        <h2>Profile Notes</h2>
+        <p>Case notes on who Marwan is, kept as they'd appear in an actual student file.</p>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="note-sheet reveal">
+        <p><b>Subject</b> is a Grade 11 student pursuing a place at a Faculty of Dentistry, currently building the academic and personal record that supports the application: strong grades, leadership through the school's scientific committee, and a growing set of technical courses in programming and AI, pursued as a personal interest alongside — not instead of — the medical track.</p>
+        <p style="margin-top:10px;"><b>Pattern observed:</b> consistency across very different rooms — a competition stage, a volunteer desk, a committee meeting — points to discipline as the defining trait, more than any single talent.</p>
+      </div>
+      <div class="reveal rd1">
+        <ul class="form-list">
+          <li><span>School</span><span>El Saidia Secondary School</span></li>
+          <li><span>Grade</span><span>Grade 11 (Second Secondary)</span></li>
+          <li><span>Location</span><span>Giza, Egypt</span></li>
+          <li><span>Languages</span><span>Arabic (native), English (fluent)</span></li>
+          <li><span>Target Field</span><span>Dentistry</span></li>
+          <li><span>Personal Interest</span><span>Programming & AI</span></li>
+        </ul>
+        <p class="pull">"Skills matter — but showing up consistently is what actually builds a record."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS AREAS -->
+<section id="focus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">02</div>
+      <div>
+        <h2>Areas of Focus</h2>
+        <p>Six entries in the file, each backed by real time invested — not a wishlist.</p>
+      </div>
+    </div>
+    <div class="spec-list">
+      <div class="spec-item reveal">
+        <div class="sp-num">A</div>
+        <div><h3>Scientific Innovation</h3><p>Elected head of the school's scientific committee in 2024 — organizing activities and representing the committee school-wide.</p></div>
+        <span class="sp-tag">Leadership</span>
+      </div>
+      <div class="spec-item reveal rd1">
+        <div class="sp-num">B</div>
+        <div><h3>Programming</h3><p>Built a technical foundation through Cisco and Huawei coursework, applying it in small hands-on exercises.</p></div>
+        <span class="sp-tag">Technical</span>
+      </div>
+      <div class="spec-item reveal rd2">
+        <div class="sp-num">C</div>
+        <div><h3>Artificial Intelligence</h3><p>Completed Google's AI training program; keeps exploring how AI applies to real scientific and clinical problems.</p></div>
+        <span class="sp-tag">Technical</span>
+      </div>
+      <div class="spec-item reveal">
+        <div class="sp-num">D</div>
+        <div><h3>Volunteering & HR</h3><p>Active in five-plus organizations, serving as an HR team member in four — recruiting, coordinating and supporting teams.</p></div>
+        <span class="sp-tag">Service</span>
+      </div>
+      <div class="spec-item reveal rd1">
+        <div class="sp-num">E</div>
+        <div><h3>Public Speaking</h3><p>Won 1st place in Standard Arabic (Fusha) speaking at the administrative level, and placed in English speaking twice.</p></div>
+        <span class="sp-tag">Communication</span>
+      </div>
+      <div class="spec-item reveal rd2">
+        <div class="sp-num">F</div>
+        <div><h3>Research & Writing</h3><p>Placed 2nd at the governorate level in an essay-writing competition, sharpening research and argument.</p></div>
+        <span class="sp-tag">Communication</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">03</div>
+      <div>
+        <h2>Measured Capability</h2>
+        <p>Self-assessed, gauged against real responsibilities rather than theory.</p>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="gauge-row">
+          <div class="gauge-top"><b>Public Speaking (Arabic)</b><span>92</span></div>
+          <div class="gauge-track"><div class="gauge-fill" data-width="92"></div></div>
+        </div>
+        <div class="gauge-row">
+          <div class="gauge-top"><b>Team Coordination / HR</b><span>88</span></div>
+          <div class="gauge-track"><div class="gauge-fill" data-width="88"></div></div>
+        </div>
+        <div class="gauge-row">
+          <div class="gauge-top"><b>Problem Solving</b><span>85</span></div>
+          <div class="gauge-track"><div class="gauge-fill" data-width="85"></div></div>
+        </div>
+        <div class="gauge-row">
+          <div class="gauge-top"><b>AI Fundamentals</b><span>75</span></div>
+          <div class="gauge-track"><div class="gauge-fill" data-width="75"></div></div>
+        </div>
+        <div class="gauge-row">
+          <div class="gauge-top"><b>Programming Basics</b><span>70</span></div>
+          <div class="gauge-track"><div class="gauge-fill" data-width="70"></div></div>
+        </div>
+      </div>
+      <div class="reveal rd1">
+        <div class="tag-label" style="margin-bottom:16px;">Cross-Referenced Tools</div>
+        <div class="record-tags">
+          <div class="rt">Cisco Courses</div><div class="rt">Huawei Courses</div><div class="rt">Google AI Training</div>
+          <div class="rt">HR & Recruitment</div><div class="rt">Committee Leadership</div><div class="rt">Arabic Public Speaking</div>
+          <div class="rt">Essay Writing</div><div class="rt">Volunteer Management</div><div class="rt">Google Workspace</div>
+          <div class="rt">Event Coordination</div><div class="rt">Research Skills</div><div class="rt">Teamwork</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">04</div>
+      <div>
+        <h2>Certifications on Record</h2>
+        <p>Completed technical and AI training, filed by issuing platform.</p>
+      </div>
+    </div>
+    <div class="course-grid">
+      <div class="course-card reveal">
+        <div class="cc-mark">Ⅰ</div>
+        <h3>Cisco Networking Academy</h3>
+        <p>Multiple completed courses covering IT fundamentals and networking basics.</p>
+      </div>
+      <div class="course-card reveal rd1">
+        <div class="cc-mark">Ⅱ</div>
+        <h3>Huawei ICT Academy</h3>
+        <p>Several completed courses in ICT fundamentals and emerging technologies.</p>
+      </div>
+      <div class="course-card reveal rd2">
+        <div class="cc-mark">Ⅲ</div>
+        <h3>Google AI Training</h3>
+        <p>Completed Google's AI training track covering core artificial intelligence concepts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECORD / TIMELINE -->
+<section id="record">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">05</div>
+      <div>
+        <h2>Chronological Record</h2>
+        <p>Milestones filed in order, each tagged as an exhibit.</p>
+      </div>
+    </div>
+    <div class="exhibit-line reveal">
+      <div class="ex-item">
+        <div><span class="ex-tag">A</span><span class="ex-year">2023</span></div>
+        <div><h3>Ideal Student Award</h3><p>Recognized as the "Ideal Student" for the year — an early marker of the balance kept between academics and character.</p></div>
+      </div>
+      <div class="ex-item">
+        <div><span class="ex-tag">B</span><span class="ex-year">2024</span></div>
+        <div><h3>Head of the Scientific Committee & 1st Place — English Speaking</h3><p>Elected to lead the scientific committee, and won 1st place in the Official Speaker competition (English) at the school level.</p></div>
+      </div>
+      <div class="ex-item">
+        <div><span class="ex-tag">C</span><span class="ex-year">2025</span></div>
+        <div><h3>1st Place Fusha & 2nd Place English Speaking</h3><p>Won first place in Standard Arabic (Fusha) speaking at the administrative (idara) level, and placed 2nd in English speaking after moving up a level.</p></div>
+      </div>
+      <div class="ex-item">
+        <div><span class="ex-tag">D</span><span class="ex-year">2026</span></div>
+        <div><h3>2nd Place — Governorate Essay Competition</h3><p>Placed second at the governorate level in an essay-writing competition, alongside completing Cisco, Huawei and Google AI training.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section id="service">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">06</div>
+      <div>
+        <h2>Service Record</h2>
+        <p>Time invested outside the classroom, logged.</p>
+      </div>
+    </div>
+    <div class="pin-grid">
+      <div class="pin-card reveal"><div class="pc-num" data-count="5">0</div><p>ORGANIZATIONS<br>VOLUNTEERED</p></div>
+      <div class="pin-card reveal rd1"><div class="pc-num" data-count="4">0</div><p>HR TEAM<br>ROLES</p></div>
+      <div class="pin-card reveal rd2"><div class="pc-num" data-count="3">0</div><p>COURSE<br>TRACKS</p></div>
+      <div class="pin-card reveal rd3"><div class="pc-num" data-count="4">0</div><p>COMPETITION<br>AWARDS</p></div>
+    </div>
+    <div class="org-strip reveal">
+      <h4>Organizations on file</h4>
+      <div class="record-tags">
+        <div class="rt">EYE — Ministry of Youth & Sports</div>
+        <div class="rt">EGYScholarships</div>
+        <div class="rt">TEDx STEM Luxor</div>
+        <div class="rt">School Scientific Committee</div>
+        <div class="rt">+1 more organization</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objectives">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">07</div>
+      <div>
+        <h2>Standing Objectives</h2>
+        <p>The direction filed under this record — Dentistry, held to steadily.</p>
+      </div>
+    </div>
+    <div class="memo-list">
+      <div class="memo-item reveal">
+        <div class="memo-roman">I</div>
+        <div><h3>Short-Term</h3><p>Finish Grade 11 strong and head into Grade 12 with momentum, keeping grades sharp for Dentistry applications while still growing programming and AI skills as a personal passion.</p></div>
+      </div>
+      <div class="memo-item reveal rd1">
+        <div class="memo-roman">II</div>
+        <div><h3>University</h3><p>Join a Faculty of Dentistry, building on the discipline and strong science foundation developed through scientific committee leadership and academic focus.</p></div>
+      </div>
+      <div class="memo-item reveal rd2">
+        <div class="memo-roman">III</div>
+        <div><h3>Long-Term</h3><p>Become a skilled dentist, while staying close to programming and AI as tools brought into modern dental practice — and continuing to give back through volunteer work.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">08</div>
+      <div>
+        <h2>Open a Line of Contact</h2>
+        <p>For mentorship, opportunities, or feedback on this file.</p>
+      </div>
+    </div>
+    <div class="intake">
+      <form class="reveal" id="intakeForm">
+        <div class="field"><label>Name</label><input type="text" required></div>
+        <div class="field"><label>Email</label><input type="email" required></div>
+        <div class="field"><label>Message</label><textarea required></textarea></div>
+        <div style="position:relative; display:inline-block;">
+          <button type="submit" class="btn btn-solid" id="intakeBtn">Submit →</button>
+          <div class="submit-stamp" id="submitStamp">Received</div>
+        </div>
+      </form>
+      <div class="reveal rd1">
+        <div class="contact-index">
+          <div class="ci-row"><span>LinkedIn</span><a href="https://www.linkedin.com/in/marwan-mohamed-fathy-6290943b3" target="_blank" rel="noopener">/marwan-mohamed-fathy</a></div>
+          <div class="ci-row"><span>Location</span><span>Giza, Egypt</span></div>
+          <div class="ci-row"><span>School</span><span>El Saidia Secondary</span></div>
+          <div class="ci-row"><span>Status</span><span>Open to mentorship</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>End of File — MF — 2026</footer>
+
+<script>
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    progress.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100) + '%';
+  });
+
+  const burger = document.getElementById('burger');
+  const caseNav = document.getElementById('caseNav');
+  burger.addEventListener('click', ()=> caseNav.classList.toggle('open'));
+  caseNav.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>caseNav.classList.remove('open')));
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal, .rt, .exhibit-line').forEach(el=>io.observe(el));
+
+  const gaugeIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.style.width = e.target.dataset.width+'%'; gaugeIo.unobserve(e.target); }
+    });
+  }, {threshold:0.4});
+  document.querySelectorAll('.gauge-fill').forEach(g=>gaugeIo.observe(g));
+
+  const countIo = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el = e.target, target = parseInt(el.dataset.count,10);
+        let cur = 0; const step = Math.max(1, Math.round(target/30));
+        const tick = ()=>{ cur += step; if(cur>=target){el.textContent=target; return;} el.textContent=cur; requestAnimationFrame(tick); };
+        tick(); countIo.unobserve(el);
+      }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.pc-num[data-count]').forEach(c=>countIo.observe(c));
+
+  const intakeForm = document.getElementById('intakeForm');
+  const intakeBtn = document.getElementById('intakeBtn');
+  const submitStamp = document.getElementById('submitStamp');
+  if(intakeForm){
+    intakeForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      intakeBtn.textContent = 'Filed ✓';
+      submitStamp.classList.add('show');
+      setTimeout(()=>{
+        intakeBtn.textContent = 'Submit →';
+        submitStamp.classList.remove('show');
+        intakeForm.reset();
+      }, 2600);
+    });
+  }
+</script>
+</body>
+</html>
